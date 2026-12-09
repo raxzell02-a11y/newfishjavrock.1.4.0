@@ -1,0 +1,37 @@
+name: JavrockFish
+version: 1.4.0
+main: id.my.javrock.fish.JavrockFishPlugin
+api-version: '1.21'
+depend: [Vault]
+softdepend: [PlayerPoints]
+commands:
+  fishing:
+    description: Buka menu pancingan awal, umpan, dan daftar ikan langka
+    usage: /fishing
+    permission: javrockfish.use
+  sellfish:
+    description: Jual semua ikan langka di inventory
+    usage: /sellfish
+    permission: javrockfish.use
+  fpos1:
+    description: Set titik sudut 1 area memancing
+    usage: /fpos1
+    permission: javrockfish.admin
+  fpos2:
+    description: Set titik sudut 2 area memancing
+    usage: /fpos2
+    permission: javrockfish.admin
+  fishnpc:
+    description: Spawn atau kelola Villager NPC Upgrade Pancingan & Trade
+    usage: /fishnpc [remove]
+    permission: javrockfish.admin
+  javrockfish:
+    description: Command admin JavrockFish
+    aliases: [jfish]
+    usage: /javrockfish <reload|givebait|giverod|givefish|givecrystal|givepickaxe|clearzone>
+    permission: javrockfish.admin
+permissions:
+  javrockfish.use:
+    default: true
+  javrockfish.admin:
+    default: op

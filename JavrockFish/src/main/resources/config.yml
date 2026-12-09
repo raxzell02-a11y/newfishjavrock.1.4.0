@@ -1,0 +1,403 @@
+# Pengaturan Utama JavrockFish v1.4.0
+settings:
+  # Jika true, player hanya bisa memancing di dalam area fpos1 & fpos2
+  require-zone: true
+  # Jumlah umpan yang terpakai tiap kali melempar kail (1)
+  consume-bait-on-cast: true
+  # Harga 1 umpan
+  bait-price-per-unit: 15.0
+  # Command console untuk memberi PlayerPoints saat menjual ikan berhadiah points
+  points-give-command: "points give %player% %amount%"
+  # Format judul GUI (Mendukung MiniMessage gradient)
+  gui-title-main: "<gradient:#0A2472:#00D2FF>ᴊᴀᴠʀᴏᴄᴋ ꜰɪꜱʜɪɴɢ</gradient>"
+  gui-title-fish: "<gradient:#FF8008:#FFC837>ᴅᴀꜰᴛᴀʀ ɪᴋᴀɴ ʟᴀɴɢᴋᴀ</gradient>"
+
+# Item Khusus Upgrade Pancingan (Didapat sebagai reward saat memancing)
+upgrade-item:
+  material: "HEART_OF_THE_SEA"
+  name: "ᴍᴜᴛɪᴀʀᴀ ᴀʀᴜꜱ ᴊᴀᴠʀᴏᴄᴋ"
+  gradient-start: "#00F5D4"
+  gradient-end: "#7B2CBF"
+  # Peluang dasar mendapatkan item upgrade saat memancing (0.18 = 18%)
+  drop-chance: 0.18
+  # Tambahan peluang per level tier pancingan (0.04 = +4% per tier)
+  bonus-chance-per-tier: 0.04
+  lore:
+    - "ʙᴀʜᴀɴ ᴛᴇᴍᴘᴀ ᴘᴀɴᴄɪɴɢᴀɴ"
+    - "────────────────────"
+    - "ʙᴜᴛɪʀᴀɴ ᴋʀɪꜱᴛᴀʟ ʏᴀɴɢ ᴛᴇʀʙᴇɴᴛᴜᴋ ᴅᴀʀɪ"
+    - "ᴘᴜꜱᴀʀᴀɴ ᴀɪʀ ᴛᴇʀᴅᴀʟᴀᴍ ᴊᴀᴠʀᴏᴄᴋ."
+    - "────────────────────"
+    - "ᴛᴜᴋᴀʀᴋᴀɴ ᴅɪ ᴘᴀɴᴅᴀɪ ᴘᴀɴᴄɪɴɢ (/ꜰɪꜱʜɴᴘᴄ)"
+
+# Pengaturan Villager NPC Trade Upgrade & Penukaran
+npc:
+  name: "<gradient:#00F5D4:#00BBF9>ᴘᴀɴᴅᴀɪ ᴘᴀɴᴄɪɴɢ ᴊᴀᴠʀᴏᴄᴋ</gradient>"
+  trade-title: "<gradient:#00F5D4:#7B2CBF>ᴜᴘɢʀᴀᴅᴇ & ᴛʀᴀᴅᴇ ᴘᴀɴᴄɪɴɢᴀɴ</gradient>"
+  # Jumlah Mutiara Arus Javrock yang dibutuhkan untuk tiap tahap upgrade
+  upgrade-costs:
+    tier-1-to-2: 10
+    tier-2-to-3: 25
+    tier-3-to-4: 50
+    tier-4-to-5: 120
+  # Trade Mutiara Arus menjadi Umpan Pancingan
+  bait-trade:
+    enabled: true
+    crystal-cost: 1
+    bait-amount: 16
+  # Daftar Trade Ikan Terlangka (tidak bisa dijual) menjadi Pickaxe Blast Lv.1 (3x3)
+  pickaxe-trades:
+    enabled: true
+    recipes:
+      - required-fish-id: "ikan_sang_penguasa_samudra"
+        required-fish-amount: 1
+      - required-fish-id: "ikan_dewa_penguasa_samudra_abadi"
+        required-fish-amount: 1
+
+# Pengaturan Hadiah Pickaxe Blast Lv.1 (3x3) dari Trade Ikan Terlangka
+blast-pickaxe:
+  material: "NETHERITE_PICKAXE"
+  name: "ᴘɪᴄᴋᴀxᴇ ʙʟᴀꜱᴛ ᴀʙʏꜱꜱᴀʟ"
+  gradient-start: "#FF512F"
+  gradient-end: "#F09819"
+  # Durasi aktif dalam detik sebelum pickaxe otomatis ter-destroy di mana pun (Minimal 345600 detik = 4 hari)
+  duration-seconds: 345600
+  lore:
+    - "ᴍᴇɴɢʜᴀɴᴄᴜʀᴋᴀɴ ʙʟᴏᴄᴋ ᴀʀᴇᴀ 3x3 ꜱᴇᴋᴀʟɪɢᴜꜱ"
+    - "ᴅɪᴛᴇᴍᴘᴀ ᴅᴀʀɪ ʀᴇʟɪᴋ ɪᴋᴀɴ ᴘᴇɴɢᴜᴀꜱᴀ ꜱᴀᴍᴜᴅʀᴀ"
+
+# Area memancing (diisi otomatis lewat /fpos1 dan /fpos2)
+fishing-zone:
+  enabled: false
+  world: "world"
+  pos1:
+    x: 0
+    y: 0
+    z: 0
+  pos2:
+    x: 0
+    y: 0
+    z: 0
+
+# Pengaturan Pancingan (Tier 1 dibeli di /fishing, Tier 2-5 di-upgrade lewat trade Villager /fishnpc)
+rods:
+  1:
+    name: "ᴘᴀɴᴄɪɴɢᴀɴ ᴋᴀʏᴜ ᴊᴀᴠʀᴏᴄᴋ"
+    gradient-start: "#A8E063"
+    gradient-end: "#56AB2F"
+    price: 500.0
+    luck-level: 1
+    lure-level: 1
+    rare-bonus-chance: 0.05
+    lore:
+      - "ᴛɪᴇʀ 1 - ᴘᴇᴍᴜʟᴀ (ʙᴇʟɪ ᴀᴡᴀʟ)"
+      - "ʙᴏɴᴜꜱ ɪᴋᴀɴ ʟᴀɴɢᴋᴀ: +5%"
+      - "ᴜɴʙʀᴇᴀᴋᴀʙʟᴇ • ɴᴏ ᴇɴᴄʜᴀɴᴛ / ᴀɴᴠɪʟ"
+  2:
+    name: "ᴘᴀɴᴄɪɴɢᴀɴ ʙᴇꜱɪ ᴊᴀᴠʀᴏᴄᴋ"
+    gradient-start: "#2193B0"
+    gradient-end: "#6DD5ED"
+    price: 2500.0
+    luck-level: 2
+    lure-level: 2
+    rare-bonus-chance: 0.12
+    lore:
+      - "ᴛɪᴇʀ 2 - ᴛʀᴀᴅᴇ ᴜᴘɢʀᴀᴅᴇ"
+      - "ʙᴏɴᴜꜱ ɪᴋᴀɴ ʟᴀɴɢᴋᴀ: +12%"
+      - "ᴜɴʙʀᴇᴀᴋᴀʙʟᴇ • ɴᴏ ᴇɴᴄʜᴀɴᴛ / ᴀɴᴠɪʟ"
+  3:
+    name: "ᴘᴀɴᴄɪɴɢᴀɴ ʙᴇʀʟɪᴀɴ ᴊᴀᴠʀᴏᴄᴋ"
+    gradient-start: "#8E2DE2"
+    gradient-end: "#4A00E0"
+    price: 10000.0
+    luck-level: 3
+    lure-level: 3
+    rare-bonus-chance: 0.22
+    lore:
+      - "ᴛɪᴇʀ 3 - ᴛʀᴀᴅᴇ ᴜᴘɢʀᴀᴅᴇ"
+      - "ʙᴏɴᴜꜱ ɪᴋᴀɴ ʟᴀɴɢᴋᴀ: +22%"
+      - "ᴜɴʙʀᴇᴀᴋᴀʙʟᴇ • ɴᴏ ᴇɴᴄʜᴀɴᴛ / ᴀɴᴠɪʟ"
+  4:
+    name: "ᴘᴀɴᴄɪɴɢᴀɴ ᴍʏᴛʜɪᴄᴀʟ ᴊᴀᴠʀᴏᴄᴋ"
+    gradient-start: "#FF512F"
+    gradient-end: "#F09819"
+    price: 35000.0
+    luck-level: 4
+    lure-level: 4
+    rare-bonus-chance: 0.35
+    lore:
+      - "ᴛɪᴇʀ 4 - ᴛʀᴀᴅᴇ ᴜᴘɢʀᴀᴅᴇ"
+      - "ʙᴏɴᴜꜱ ɪᴋᴀɴ ʟᴀɴɢᴋᴀ: +35%"
+      - "ᴜɴʙʀᴇᴀᴋᴀʙʟᴇ • ɴᴏ ᴇɴᴄʜᴀɴᴛ / ᴀɴᴠɪʟ"
+  5:
+    name: "ᴘᴀɴᴄɪɴɢᴀɴ ᴇᴛᴇʀɴᴀʟ ᴀʙʏꜱꜱ ᴊᴀᴠʀᴏᴄᴋ"
+    gradient-start: "#00F5D4"
+    gradient-end: "#FF007F"
+    price: 250000.0
+    luck-level: 7
+    lure-level: 6
+    rare-bonus-chance: 0.75
+    lore:
+      - "ᴛɪᴇʀ 5 - ꜱᴜᴘʀᴇᴍᴇ ᴍᴀx ᴜᴘɢʀᴀᴅᴇ"
+      - "ʟᴜᴄᴋ ᴏꜰ ᴛʜᴇ ꜱᴇᴀ VII • ʟᴜʀᴇ VI"
+      - "ʙᴏɴᴜꜱ ɪᴋᴀɴ ʟᴀɴɢᴋᴀ: +75%"
+      - "ᴜɴʙʀᴇᴀᴋᴀʙʟᴇ • ɴᴏ ᴇɴᴄʜᴀɴᴛ / ᴀɴᴠɪʟ"
+
+# 24 Jenis Ikan Langka (18 ikan uang + 4 ikan PlayerPoints + 2 ikan Mythic trade Pickaxe 3x3)
+fishes:
+  ikan_koi_sakura:
+    name: "ɪᴋᴀɴ ᴋᴏɪ ꜱᴀᴋᴜʀᴀ"
+    tier: "T1"
+    material: "TROPICAL_FISH"
+    gradient-start: "#FF9A9E"
+    gradient-end: "#FECFEF"
+    price: 45.0
+    weight: 22.0
+    min-rod-tier: 1
+    broadcast: false
+  ikan_nila_zamrud:
+    name: "ɪᴋᴀɴ ɴɪʟᴀ ᴢᴀᴍʀᴜᴅ"
+    tier: "T1"
+    material: "COD"
+    gradient-start: "#43E97B"
+    gradient-end: "#38F9D7"
+    price: 60.0
+    weight: 20.0
+    min-rod-tier: 1
+    broadcast: false
+  ikan_gurame_embun:
+    name: "ɪᴋᴀɴ ɢᴜʀᴀᴍᴇ ᴇᴍʙᴜɴ"
+    tier: "T1"
+    material: "SALMON"
+    gradient-start: "#89F7FE"
+    gradient-end: "#66A6FF"
+    price: 75.0
+    weight: 18.0
+    min-rod-tier: 1
+    broadcast: false
+  ikan_bawal_mentari:
+    name: "ɪᴋᴀɴ ʙᴀᴡᴀʟ ᴍᴇɴᴛᴀʀɪ"
+    tier: "T2"
+    material: "SALMON"
+    gradient-start: "#F6D365"
+    gradient-end: "#FDA085"
+    price: 115.0
+    weight: 15.0
+    min-rod-tier: 1
+    broadcast: false
+  ikan_patin_senja:
+    name: "ɪᴋᴀɴ ᴘᴀᴛɪɴ ꜱᴇɴᴊᴀ"
+    tier: "T2"
+    material: "COD"
+    gradient-start: "#FA709A"
+    gradient-end: "#FEE140"
+    price: 140.0
+    weight: 14.0
+    min-rod-tier: 1
+    broadcast: false
+  ikan_gabus_rimba:
+    name: "ɪᴋᴀɴ ɢᴀʙᴜꜱ ʀɪᴍʙᴀ"
+    tier: "T2"
+    material: "SALMON"
+    gradient-start: "#11998E"
+    gradient-end: "#38EF7D"
+    price: 165.0
+    weight: 13.0
+    min-rod-tier: 1
+    broadcast: false
+  ikan_cupang_surya:
+    name: "ɪᴋᴀɴ ᴄᴜᴘᴀɴɢ ꜱᴜʀʏᴀ"
+    tier: "T3"
+    material: "TROPICAL_FISH"
+    gradient-start: "#FF512F"
+    gradient-end: "#DD2476"
+    price: 250.0
+    weight: 10.5
+    min-rod-tier: 2
+    broadcast: false
+  ikan_badut_samudra:
+    name: "ɪᴋᴀɴ ʙᴀᴅᴜᴛ ꜱᴀᴍᴜᴅʀᴀ"
+    tier: "T3"
+    material: "TROPICAL_FISH"
+    gradient-start: "#00C6FB"
+    gradient-end: "#005BEA"
+    price: 295.0
+    weight: 9.5
+    min-rod-tier: 2
+    broadcast: false
+  ikan_lele_badai:
+    name: "ɪᴋᴀɴ ʟᴇʟᴇ ʙᴀᴅᴀɪ"
+    tier: "T3"
+    material: "COD"
+    gradient-start: "#4776E6"
+    gradient-end: "#8E54E9"
+    price: 340.0
+    weight: 8.5
+    min-rod-tier: 2
+    broadcast: false
+  ikan_buntal_nebula:
+    name: "ɪᴋᴀɴ ʙᴜɴᴛᴀʟ ɴᴇʙᴜʟᴀ"
+    tier: "T4"
+    material: "PUFFERFISH"
+    gradient-start: "#B721FF"
+    gradient-end: "#21D4FD"
+    price: 520.0
+    weight: 7.0
+    min-rod-tier: 2
+    broadcast: false
+  ikan_arwana_kencana:
+    name: "ɪᴋᴀɴ ᴀʀᴡᴀɴᴀ ᴋᴇɴᴄᴀɴᴀ"
+    tier: "T4"
+    material: "SALMON"
+    gradient-start: "#F7971E"
+    gradient-end: "#FFD200"
+    price: 680.0
+    weight: 6.0
+    min-rod-tier: 3
+    broadcast: false
+  ikan_pari_aurora:
+    name: "ɪᴋᴀɴ ᴘᴀʀɪ ᴀᴜʀᴏʀᴀ"
+    tier: "T4"
+    material: "TROPICAL_FISH"
+    gradient-start: "#00F5A0"
+    gradient-end: "#00D9F5"
+    price: 820.0
+    weight: 5.0
+    min-rod-tier: 3
+    broadcast: false
+  ikan_hiu_halilintar:
+    name: "ɪᴋᴀɴ ʜɪᴜ ʜᴀʟɪʟɪɴᴛᴀʀ"
+    tier: "T5"
+    material: "COD"
+    gradient-start: "#1FA2FF"
+    gradient-end: "#A6FFCB"
+    price: 1350.0
+    weight: 3.5
+    min-rod-tier: 3
+    broadcast: false
+  ikan_tuna_cakrawala:
+    name: "ɪᴋᴀɴ ᴛᴜɴᴀ ᴄᴀᴋʀᴀᴡᴀʟᴀ"
+    tier: "T5"
+    material: "SALMON"
+    gradient-start: "#36D1DC"
+    gradient-end: "#5B86E5"
+    price: 1650.0
+    weight: 3.0
+    min-rod-tier: 3
+    broadcast: false
+  ikan_marlin_mahkota:
+    name: "ɪᴋᴀɴ ᴍᴀʀʟɪɴ ᴍᴀʜᴋᴏᴛᴀ"
+    tier: "T5"
+    material: "SALMON"
+    gradient-start: "#FF5F6D"
+    gradient-end: "#FFC371"
+    price: 2100.0
+    weight: 2.2
+    min-rod-tier: 4
+    broadcast: true
+  ikan_naga_abyssal:
+    name: "ɪᴋᴀɴ ɴᴀɢᴀ ᴀʙʏꜱꜱᴀʟ"
+    tier: "T6"
+    material: "TROPICAL_FISH"
+    gradient-start: "#8A2387"
+    gradient-end: "#E94057"
+    price: 3500.0
+    weight: 1.4
+    min-rod-tier: 4
+    broadcast: true
+  ikan_leviathan_kosmik:
+    name: "ɪᴋᴀɴ ʟᴇᴠɪᴀᴛʜᴀɴ ᴋᴏꜱᴍɪᴋ"
+    tier: "T6"
+    material: "PUFFERFISH"
+    gradient-start: "#654EA3"
+    gradient-end: "#EAAFC8"
+    price: 5000.0
+    weight: 0.9
+    min-rod-tier: 4
+    broadcast: true
+  ikan_dewa_javrock:
+    name: "ɪᴋᴀɴ ᴅᴇᴡᴀ ᴊᴀᴠʀᴏᴄᴋ"
+    tier: "T6"
+    material: "TROPICAL_FISH"
+    gradient-start: "#FF512F"
+    gradient-end: "#DD2476"
+    price: 8000.0
+    weight: 0.5
+    min-rod-tier: 4
+    broadcast: true
+
+  # Ikan Langka PlayerPoints (T7)
+  ikan_kristal_astral:
+    name: "ɪᴋᴀɴ ᴋʀɪꜱᴛᴀʟ ᴀꜱᴛʀᴀʟ"
+    tier: "T7"
+    material: "TROPICAL_FISH"
+    gradient-start: "#DA22FF"
+    gradient-end: "#9733EE"
+    price: 0.0
+    points: 15
+    sellable: true
+    weight: 0.35
+    min-rod-tier: 4
+    broadcast: true
+  ikan_phoenix_samudra:
+    name: "ɪᴋᴀɴ ᴘʜᴏᴇɴɪx ꜱᴀᴍᴜᴅʀᴀ"
+    tier: "T7"
+    material: "SALMON"
+    gradient-start: "#F953C6"
+    gradient-end: "#B91D73"
+    price: 0.0
+    points: 35
+    sellable: true
+    weight: 0.22
+    min-rod-tier: 5
+    broadcast: true
+  ikan_sang_penguasa_samudra:
+    name: "ɪᴋᴀɴ ꜱᴀɴɢ ᴘᴇɴɢᴜᴀꜱᴀ ꜱᴀᴍᴜᴅʀᴀ"
+    tier: "MYTHIC"
+    material: "PUFFERFISH"
+    gradient-start: "#FF416C"
+    gradient-end: "#FF4B2B"
+    price: 0.0
+    points: 0
+    sellable: false
+    weight: 0.10
+    min-rod-tier: 5
+    broadcast: true
+
+  # 3 Ikan Super Langka Baru (2 Ikan PlayerPoints T8 + 1 Ikan Terlangka GODLY Trade Pickaxe 3x3)
+  ikan_naga_celestial_void:
+    name: "ɪᴋᴀɴ ɴᴀɢᴀ ᴄᴇʟᴇꜱᴛɪᴀʟ ᴠᴏɪᴅ"
+    tier: "T8"
+    material: "TROPICAL_FISH"
+    gradient-start: "#00F5D4"
+    gradient-end: "#7B2CBF"
+    price: 0.0
+    points: 60
+    sellable: true
+    weight: 0.14
+    min-rod-tier: 5
+    broadcast: true
+  ikan_sovereign_astral_wyrm:
+    name: "ɪᴋᴀɴ ꜱᴏᴠᴇʀᴇɪɢɴ ᴀꜱᴛʀᴀʟ ᴡʏʀᴍ"
+    tier: "T8"
+    material: "SALMON"
+    gradient-start: "#FF007F"
+    gradient-end: "#7928CA"
+    price: 0.0
+    points: 120
+    sellable: true
+    weight: 0.08
+    min-rod-tier: 5
+    broadcast: true
+  ikan_dewa_penguasa_samudra_abadi:
+    name: "ɪᴋᴀɴ ᴅᴇᴡᴀ ᴘᴇɴɢᴜᴀꜱᴀ ꜱᴀᴍᴜᴅʀᴀ ᴀʙᴀᴅɪ"
+    tier: "GODLY"
+    material: "PUFFERFISH"
+    gradient-start: "#FFD700"
+    gradient-end: "#FF0055"
+    price: 0.0
+    points: 0
+    sellable: false
+    weight: 0.03
+    min-rod-tier: 5
+    broadcast: true
